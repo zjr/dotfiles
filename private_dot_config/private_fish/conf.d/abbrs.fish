@@ -52,10 +52,12 @@ abbr -a -c npx -c quartz -- p plugin
 abbr -a -c npx -c quartz -- pa 'plugin add'
 abbr -a -c npx -c quartz -- pr 'plugin remove'
 abbr -a -c npx -c quartz -- pi 'plugin install'
+
 abbr -a -- kk zapp
 abbr -a -- kku zapp update
 abbr -a -- kkf zapp flash
 abbr -a -- key zapp
+abbr -a -- zsa zapp
 
 abbr -a -- cfto "cf t | grep org | awk '{print \$2}'"
 abbr -a -- cfts "cf t | grep space | awk '{print \$2}'"
