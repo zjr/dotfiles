@@ -4,7 +4,7 @@ return {
     lazy = true,
     config = function()
       require("zk").setup({
-        picker = "snacks",
+        picker = "snacks_picker",
       })
     end,
     keys = {
