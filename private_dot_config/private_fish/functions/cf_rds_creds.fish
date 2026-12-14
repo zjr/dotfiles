@@ -3,7 +3,10 @@ function cf_rds_creds -a app_name
     or return
 
     set guid (cf app --guid $app_name)
-    set app_env (cf curl /v2/apps/$guid/env)
+    set app_env (cf curl /v3/apps/$guid/env)
+
+    echo $guid
+    echo $app_env
 
     set creds (echo $app_env | jq -r '[
       .system_env_json.VCAP_SERVICES
