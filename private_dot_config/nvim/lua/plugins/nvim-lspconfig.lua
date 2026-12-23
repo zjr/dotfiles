@@ -42,7 +42,7 @@ return {
         gopls = {
           settings = {
             gopls = {
-              buildFlags = { "-tags=integration" },
+              buildFlags = { "-tags=integration,testdb" },
             },
           },
         },
