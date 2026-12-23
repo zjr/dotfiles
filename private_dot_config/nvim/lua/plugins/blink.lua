@@ -4,7 +4,7 @@ local has_words_before = function()
     return false
   end
   local line = vim.api.nvim_get_current_line()
-  return line:sub(col - 1, col):match("^%s+$") == nil
+  return line:sub(col, col):match("^%s+$") == nil
 end
 
 return {
@@ -18,9 +18,9 @@ return {
       ["<Tab>"] = {
         function(cmp)
           if cmp.snippet_active() then
-            -- insert only if manually selected
-            return cmp.accept()
-          elseif has_words_before() then
+            -- insert if visibile or if manually selected
+            return cmp.is_menu_visible() and cmp.insert_next() or cmp.accept()
+          elseif has_words_before() or cmp.is_active() or cmp.is_visible() then
             return cmp.insert_next()
           end
         end,
@@ -28,6 +28,8 @@ return {
         "fallback",
       },
       ["<S-Tab>"] = { "insert_prev", "snippet_backward", "fallback" },
+
+      ["<CR>"] = { "select_and_accept", "fallback" },
 
       ["<Up>"] = { "select_prev", "fallback" },
       ["<Down>"] = { "select_next", "fallback" },
