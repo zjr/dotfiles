@@ -64,6 +64,10 @@ if command -v shadowenv 1>/dev/null
     shadowenv init fish | source
 end
 
+if command -v security 1>/dev/null
+    set -gx GITLAB_TOKEN $(security find-generic-password -l "gitlab-access-token:workshop.cloud.gov:tools" -w)
+end
+
 # Packer & BT for buildpack things
 if command -v pack 1>/dev/null
     source (pack completion --shell fish)
