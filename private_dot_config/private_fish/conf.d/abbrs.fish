@@ -61,3 +61,5 @@ abbr -a -- zsa zapp
 
 abbr -a -- cfto "cf t | grep org | awk '{print \$2}'"
 abbr -a -- cfts "cf t | grep space | awk '{print \$2}'"
+
+abbr -a -- gltk store-access-token-in-keychain
